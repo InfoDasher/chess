@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marvel Clash Chess</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>MARVEL CLASH CHESS</h1>
+        <p class="subtitle">Comic-Book Showdown vs Stockfish</p>
+      </header>
+
+      <div id="game-container">
+        <div id="info-panel">
+          <div id="engine-status" class="status connecting"><span class="dot"></span> Connecting to engine...</div>
+
+          <div id="player-black" class="player-card">
+            <div class="player-icon">&#9818;</div>
+            <div class="player-info">
+              <span class="player-name" id="engine-name">Stockfish</span>
+              <span class="player-captures" id="black-captures"></span>
+            </div>
+            <div class="player-timer" id="black-timer">10:00</div>
+          </div>
+
+          <div id="board-stage">
+            <div id="inspiration-feed">
+              <h3>Hype Feed</h3>
+              <div id="inspo-toast" class="inspo-toast">
+                <div id="inspo-source" class="inspo-source">Coach + Hero Vibes</div>
+                <div id="inspo-text" class="inspo-text">Welcome to the arena. Play bold and calculate twice.</div>
+              </div>
+            </div>
+
+            <div id="board-wrapper">
+              <div id="eval-bar" aria-label="Evaluation bar">
+                <div id="eval-fill"></div>
+                <div id="eval-label">0.0</div>
+              </div>
+              <div id="board"></div>
+              <div id="promotion-modal" class="hidden">
+                <div class="promotion-pieces"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="player-white" class="player-card">
+            <div class="player-icon">&#9812;</div>
+            <div class="player-info">
+              <span class="player-name">You</span>
+              <span class="player-captures" id="white-captures"></span>
+            </div>
+            <div class="player-timer" id="white-timer">10:00</div>
+          </div>
+        </div>
+
+        <div id="side-panel">
+          <div id="controls">
+            <button id="new-game-btn" title="New Game">&#8634; New Game</button>
+            <button id="undo-btn" title="Undo Move">&#8617; Undo</button>
+            <button id="flip-btn" title="Flip Board">&#8693; Flip</button>
+          </div>
+
+          <div id="difficulty">
+            <label>Choose Villain Tier</label>
+            <div class="character-carousel-wrap">
+              <button id="char-prev" class="carousel-arrow" type="button" aria-label="Decrease level">-</button>
+              <div id="character-select" class="character-grid" aria-label="Villain character carousel"></div>
+              <button id="char-next" class="carousel-arrow" type="button" aria-label="Increase level">+</button>
+            </div>
+            <div class="villain-level-wrap" aria-label="Opponent level meter">
+              <div class="villain-level-head">
+                <span>Opponent Level</span>
+                <span id="level-rank">1 / 8</span>
+              </div>
+              <div class="villain-level-track">
+                <div id="level-fill" class="villain-level-fill"></div>
+              </div>
+            </div>
+            <span id="depth-label">Villain: Goblin · Depth 1</span>
+          </div>
+
+          <div id="sidequests">
+            <h3>Sidequests</h3>
+            <div id="quest-list"></div>
+            <!-- legacy fallback elements (hidden when quest-list exists) -->
+            <p id="quest-title" style="display: none"></p>
+            <p id="quest-desc" style="display: none"></p>
+            <div id="quest-progress" style="display: none"></div>
+            <div class="quest-reward" id="quest-reward" style="display: none"></div>
+            <button id="hint-btn" type="button">Use Hint (0)</button>
+            <div id="hint-output">Complete sidequests &amp; grab treasures to earn hint points!</div>
+          </div>
+
+          <div id="move-history">
+            <h3>Moves</h3>
+            <div id="moves-list"></div>
+          </div>
+
+          <div id="game-status">
+            <span id="status-text">Your turn (White)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="chess.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
